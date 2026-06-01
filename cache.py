@@ -1,22 +1,22 @@
 # cache.py
 
-from statistics import Statistics
+from statistics import Estatisticas
 
-from addr_parser import split_addr
-from replacement import choose_victim
+from parse_arguments import split_addr
+from politicy import choose_victim
 from set_cache import CacheSet
 
 
 class Cache:
-    def __init__(self, nsets, bsize, assoc, replacement):
+    def __init__(self, nsets, bsize, assoc, flag, politicy):
 
         self.nsets = nsets
         self.bsize = bsize
         self.assoc = assoc
-
-        self.replacement = replacement
+        self.flag = flag
+        self.politicy = politicy
         self.clock = 0
-        self.stats = Statistics()
+        self.stats = Estatisticas()
         self.sets = [CacheSet(assoc) for _ in range(nsets)]
 
     def access(self, addr):
@@ -46,7 +46,7 @@ class Cache:
             return False
 
         # substituição
-        victim = choose_victim(current_set.blocks, self.replacement)
+        victim = choose_victim(current_set.blocks, self.politicy)
         victim.load(tag, self.clock)
         return False
 
@@ -62,5 +62,5 @@ class Cache:
             print(f"SET {i}")
             cache_set.print_set()
 
-    def print_statistics(self):
-        self.stats.sumario()
+    def print_statistics(self, flag):
+        self.stats.sumario(flag)

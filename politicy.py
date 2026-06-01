@@ -1,4 +1,4 @@
-# classifica os misses (3C's)
+# politicas empregadas
 import random
 
 
@@ -15,7 +15,6 @@ def lru(blocks):
 
 
 def choose_victim(blocks, policy):
-
     policy = policy.upper()
 
     if policy == "F":

@@ -11,13 +11,11 @@ def read_file(filename):
         with open(filename, "rb") as file:
             while True:
                 bytes_read = file.read(4)
-
                 if not bytes_read:
                     break
 
                 # interpretando em BigEndian:
                 addr = int.from_bytes(bytes_read, byteorder="big")
-
                 addrs.append(addr)
 
         return addrs
