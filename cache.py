@@ -16,12 +16,12 @@ class Cache:
         self.flag = flag
 
         self.politicy = politicy
-        self.clock = 0
+        self.toto = 0
         self.stats = Estatisticas()
         self.sets = [CacheSet(assoc) for _ in range(nsets)]
 
     def access(self, addr):
-        self.clock += 1
+        self.toto += 1
         info = split_addr(addr, self.nsets, self.bsize)
 
         tag = info["tag"]
@@ -33,7 +33,7 @@ class Cache:
 
         if block is not None:
             self.stats.hit()
-            block.access(self.clock)
+            block.access(self.toto)
             return True
 
         # MISS
@@ -43,12 +43,12 @@ class Cache:
 
         # bloco livre
         if empty_block is not None:
-            empty_block.load(tag, self.clock)
+            empty_block.load(tag, self.toto)
             return False
 
         # substituição
         victim = choose_victim(current_set.blocks, self.politicy)
-        victim.load(tag, self.clock)
+        victim.load(tag, self.toto)
         return False
 
     def run(self, enderecos):
