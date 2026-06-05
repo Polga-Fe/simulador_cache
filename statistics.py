@@ -1,5 +1,6 @@
 # ESTATISTICAS DE HIT, MISS, RATIO
 ## FAZER A SEPARACAO DOS TIPOS DE MISSES
+import block
 
 
 class Estatisticas:
@@ -10,6 +11,7 @@ class Estatisticas:
         ######################################################################################################
         ############################################## faltandoo #############################################
         ######################################################################################################
+        #  blocuo = block.Block()
         self.mcompulsorios = 0
         self.mcapacidade = 0
         self.mconflito = 0
@@ -32,6 +34,20 @@ class Estatisticas:
             return 0
         return self.misses / self.acessos
 
+    def capRatio(self):
+        # adicionar um contador , toda vez que bit de validade virar ja tem algo
+        pass
+
+    def compRatio(self):
+        if self.acessos == 0:
+            return 0
+        # if blocuo.valid == 0:
+        #     mcap += 1
+        # return mcap
+
+    def confRatio(self):
+        pass
+
     def sumario(self, flag):
         if flag == 1:
             print("\n\n=== === CACHE STTS === ===\n\n")
@@ -40,10 +56,11 @@ class Estatisticas:
             print(f"TOTAL DE MISSES : {self.misses}")
             print(f"TAXA DE HITS    : {self.hitRatio():.4f}")
             print(f"TAXA DE MISSES  : {self.missRatio():.4f}")
-            print(f"TX MISSES COMPULSORIOS : EM DESENVOLVIMENTO {0}")
-            print(f"TX MISSES CAPACIDADE : EM DESENVOLVIMENTO {0}")
-            print(f"TX MISSES CONFLITO : EM DESENVOLVIMENTO {0}")
+            print(f"TX MISSES COMPULSORIOS : {0}")
+            print(f"TX MISSES CAPACIDADE : {0}")  # {self.capRatio():.4f}")
+            print(f"TX MISSES CONFLITO : {0}")  # {self.confRatio():.4f}")
         else:
-            print("ueeitiii")
-            pass
-            # print(f'{self.acessos} {self.hitRatio():.4f} {self.missRatio():.4f} {} {} {} {} {}')
+            # acessos || txHit || txMiss || txCompulsorio || txCapacidade || txConflito
+            print(
+                f"{self.acessos} {self.hitRatio():.4f} {self.missRatio():.4f} {0} {0} {0}"
+            )

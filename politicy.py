@@ -6,6 +6,8 @@ def rand(blocks):
     return random.choice(blocks)
 
 
+######################
+# mesma logica de implementacao para fifo e lru (pegar menor  tempo em toto)
 def fifo(blocks):
     return min(blocks, key=lambda block: block.fifo_time)
 

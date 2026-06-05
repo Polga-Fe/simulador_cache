@@ -14,6 +14,7 @@ class Cache:
         self.bsize = bsize
         self.assoc = assoc
         self.flag = flag
+
         self.politicy = politicy
         self.clock = 0
         self.stats = Estatisticas()
