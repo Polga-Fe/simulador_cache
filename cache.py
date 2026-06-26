@@ -2,8 +2,8 @@
 
 from statistics import Estatisticas
 
-from parse_arguments import split_addr
-from politicy import choose_victim
+from parse import split_addr
+from politicy import choose_politicy
 from set_cache import CacheSet
 
 
@@ -19,6 +19,10 @@ class Cache:
         self.toto = 0
         self.stats = Estatisticas()
         self.sets = [CacheSet(assoc) for _ in range(nsets)]
+
+        self.tamanhoTotal = nsets * assoc
+        self.blocos_ocupados = 0
+        self.vistos = set()
 
     def access(self, addr):
         self.toto += 1
@@ -38,17 +42,34 @@ class Cache:
 
         # MISS
         self.stats.miss()
-
         empty_block = current_set.find_empty_block()
 
-        # bloco livre
+        # miss compulsorio
+        # como verificar se foi prim acess?  confirando se ha conteudo ali dentro, checando info?
         if empty_block is not None:
+            self.stats.miss_compulsorio()
             empty_block.load(tag, self.toto)
+            self.blocos_ocupados += 1
             return False
 
+        # miss conflito
+        # quando um elemento ja ocupa o bloco
+        elif self.blocos_ocupados < self.tamanhoTotal:
+            self.stats.miss_conflito()
+        # miss capacidade
+        # quando ta cheio.. a entrada ja recebe o tamanho da cache, da pra fazer um contador e quando bater o tamanho da cache, deu miss
+        else:
+            self.stats.miss_capacidade()
+
+        # bloco livre
+        # if empty_block is not None:
+        #     empty_block.load(tag, self.toto)
+        #     self.blocos_ocupados += 1
+        #     return False
+
         # substituição
-        victim = choose_victim(current_set.blocks, self.politicy)
-        victim.load(tag, self.toto)
+        politicy = choose_politicy(current_set.blocks, self.politicy)
+        politicy.load(tag, self.toto)
         return False
 
     def run(self, enderecos):

@@ -9,7 +9,6 @@ class Block:
 
     # IN: BLOCO NA CACHE
     def load(self, tag, current_time):
-
         self.valid = True
         self.tag = tag
         self.fifo_time = current_time

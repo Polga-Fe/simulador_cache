@@ -16,7 +16,7 @@ def lru(blocks):
     return min(blocks, key=lambda block: block.lru_time)
 
 
-def choose_victim(blocks, policy):
+def choose_politicy(blocks, policy):
     policy = policy.upper()
 
     if policy == "F":

@@ -13,7 +13,7 @@ POLICY = ["R", "L", "F"]
 
 # cache_simulator nsets bsize assoc repl flag file
 # valida entradas
-def parse_arguments():
+def checagem():
     if len(sys.argv) != 7:
         print(
             "Uso: \n"
