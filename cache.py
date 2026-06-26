@@ -1,7 +1,6 @@
 # cache.py
 
-from statistics import Estatisticas
-
+from estatistics import Estatisticas
 from parse import split_addr
 from politicy import choose_politicy
 from set_cache import CacheSet

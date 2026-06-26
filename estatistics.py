@@ -1,6 +1,5 @@
 # ESTATISTICAS DE HIT, MISS, RATIO
 ## FAZER A SEPARACAO DOS TIPOS DE MISSES
-import block
 
 
 class Estatisticas:
