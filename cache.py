@@ -41,13 +41,13 @@ class Cache:
 
         # MISS
         self.stats.miss()
-        empty_block = current_set.find_empty_block()
+        bloco_vazio = current_set.find_empty_block()
 
         # miss compulsorio
         # como verificar se foi prim acess?  confirando se ha conteudo ali dentro, checando info?
-        if empty_block is not None:
+        if bloco_vazio is not None:
             self.stats.miss_compulsorio()
-            empty_block.load(tag, self.toto)
+            bloco_vazio.load(tag, self.toto)
             self.blocos_ocupados += 1
             return False
 
@@ -59,12 +59,6 @@ class Cache:
         # quando ta cheio.. a entrada ja recebe o tamanho da cache, da pra fazer um contador e quando bater o tamanho da cache, deu miss
         else:
             self.stats.miss_capacidade()
-
-        # bloco livre
-        # if empty_block is not None:
-        #     empty_block.load(tag, self.toto)
-        #     self.blocos_ocupados += 1
-        #     return False
 
         # substituição
         politicy = choose_politicy(current_set.blocks, self.politicy)

@@ -7,10 +7,6 @@ class Estatisticas:
         self.acessos = 0
         self.hits = 0
         self.misses = 0
-        ######################################################################################################
-        ############################################## faltandoo #############################################
-        ######################################################################################################
-        #  blocuo = block.Block()
         self.mcompulsorio = 0
         self.mcapacidade = 0
         self.mconflito = 0
@@ -50,17 +46,15 @@ class Estatisticas:
     def compRatio(self):
         if self.misses == 0:
             return 0
-        return self.mcompulsorio / self.misses  # if blocuo.valid == 0:
-        #     mcap += 1
-        # return mcap
-
+        return self.mcompulsorio / self.misses  
+        
     def confRatio(self):
         if self.misses == 0:
             return 0
         return self.mconflito / self.misses
 
     def sumario(self, flag):
-        if flag == 1:
+        if flag == 0:
             print("\n\n=== === CACHE STTS === ===\n\n")
             print(f"TOTAL DE ACESSOS: {self.acessos}")
             print(f"TOTAL DE HITS   : {self.hits}")

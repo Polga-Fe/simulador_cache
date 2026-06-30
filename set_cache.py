@@ -24,25 +24,3 @@ class CacheSet:
     def is_full(self):
         return self.find_empty_block() is None
 
-    def print_set(self):
-        for i, bloco in enumerate(self.blocks):
-            print(f"Way {i}: {bloco}")
-
-
-# cache_set = CacheSet(2)
-
-# print("Estado inicial")
-
-# cache_set.print_set()
-
-# cache_set.blocks[0].load(tag=5, current_time=1)
-# cache_set.blocks[1].load(tag=5, current_time=1)
-
-# cache_set.print_set()
-
-# -- miss
-# result = cache_set.find_block(6)
-# -- hit
-# result = cache_set.find_block(6)
-
-# print(result)

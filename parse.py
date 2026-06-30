@@ -20,8 +20,8 @@ def checagem():
             "cache_simulator "
             "<nsets> "
             "<bsize> "
-            "<nsets> "
             "<assoc> "
+            "<politicy> "
             "<flag_out> "
             "filename.bin "
         )

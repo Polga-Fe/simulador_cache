@@ -36,14 +36,3 @@ class Block:
         )
 
 
-# block = Block()
-
-# print(block)
-
-# block.load(tag=10, current_time=5)
-
-# print(block)
-
-# block.access(6)
-
-# print(block)
