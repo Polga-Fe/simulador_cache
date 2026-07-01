@@ -61,6 +61,7 @@ def main():
     # saida descrita portus
     cache.print_statistics(config["flag_out"])
 
+    return cache.stats
 
 if __name__ == "__main__":
     main()

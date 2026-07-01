@@ -50,6 +50,10 @@ class Cache:
             bloco_vazio.carrega(tag, self.toto)
             self.blocos_ocupados += 1
             return False
+        
+        # if tag not in self.vistos:
+        #     self.stats.miss_compulsorio()
+        #     self.vistos.add(tag)
 
         # miss conflito
         # quando um elemento ja ocupa o bloco

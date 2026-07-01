@@ -69,3 +69,17 @@ class Estatisticas:
             print(
                 f"{self.acessos} {self.hitRatio():.4f} {self.missRatio():.4f} {self.compRatio():.4f} {self.capRatio():.4f} {self.confRatio():.4f}"
             )
+
+
+    ###################### extra ######################
+    def as_dict(self):
+        return {
+            "acessos": self.acessos,
+            "hits": self.hits,
+            "misses": self.misses,
+            "hit_ratio": self.hitRatio(),
+            "miss_ratio": self.missRatio(),
+            "comp_ratio": self.compRatio(),
+            "cap_ratio": self.capRatio(),
+            "conf_ratio": self.confRatio(),
+        }
