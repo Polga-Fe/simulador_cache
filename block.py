@@ -8,15 +8,15 @@ class Block:
         self.lru_time = 0
 
     # IN: BLOCO NA CACHE
-    def load(self, tag, current_time):
+    def carrega(self, tag, toto):
         self.valid = True
         self.tag = tag
-        self.fifo_time = current_time
-        self.lru_time = current_time
+        self.fifo_time = toto
+        self.lru_time = toto
 
     # INFO LRU
-    def access(self, current_time):
-        self.lru_time = current_time
+    def accesso_bloco(self, toto):
+        self.lru_time = toto
 
     # RESET NO BLOCO
     def reset(self):

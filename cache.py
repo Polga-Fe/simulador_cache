@@ -23,7 +23,7 @@ class Cache:
         self.blocos_ocupados = 0
         self.vistos = set()
 
-    def access(self, addr):
+    def accesso_cache(self, addr):
         self.toto += 1
         info = split_addr(addr, self.nsets, self.bsize)
 
@@ -32,22 +32,22 @@ class Cache:
         current_set = self.sets[index]
 
         # HIT
-        block = current_set.find_block(tag)
+        block = current_set.find_bloco(tag)
 
         if block is not None:
             self.stats.hit()
-            block.access(self.toto)
+            block.accesso_bloco(self.toto)
             return True
 
         # MISS
         self.stats.miss()
-        bloco_vazio = current_set.find_empty_block()
+        bloco_vazio = current_set.find_blocos_vazios()
 
         # miss compulsorio
         # como verificar se foi prim acess?  confirando se ha conteudo ali dentro, checando info?
         if bloco_vazio is not None:
             self.stats.miss_compulsorio()
-            bloco_vazio.load(tag, self.toto)
+            bloco_vazio.carrega(tag, self.toto)
             self.blocos_ocupados += 1
             return False
 
@@ -62,12 +62,12 @@ class Cache:
 
         # substituição
         politicy = choose_politicy(current_set.blocks, self.politicy)
-        politicy.load(tag, self.toto)
+        politicy.carrega(tag, self.toto)
         return False
 
     def run(self, enderecos):
         for addr in enderecos:
-            self.access(addr)
+            self.accesso_cache(addr)
 
     def print_cache(self):
         print()
